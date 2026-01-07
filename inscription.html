@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création de compte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background-color: #d9d9d9;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #444;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .requirements {
+            background-color: #fff;
+            padding: 25px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .requirements ul {
+            list-style: none;
+        }
+
+        .requirements li {
+            color: #d32f2f;
+            font-size: 15px;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            font-weight: 500;
+        }
+
+        .requirements li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .form-container {
+            padding: 30px 40px;
+            border: 2px solid #ddd;
+            margin: 0;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        label {
+            color: #555;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #666;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5eb8d4;
+        }
+
+        select {
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .captcha-group {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            align-items: start;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .captcha-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .captcha-image {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .captcha-image img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn-regenerate {
+            background-color: #5eb8d4;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            align-self: flex-start;
+            transition: background-color 0.3s;
+        }
+
+        .btn-regenerate:hover {
+            background-color: #4a9cb5;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 40px;
+        }
+
+        .btn {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-validate {
+            background-color: #6bb86e;
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: #d95c5c;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .form-group,
+            .captcha-group {
+                grid-template-columns: 1fr;
+            }
+
+            label {
+                margin-bottom: 5px;
+            }
+
+            .requirements,
+            .form-container,
+            .form-actions {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Création de votre compte d'accès</h1>
+        </div>
+
+        <div class="requirements">
+            <ul>
+                <li>Tous les champs sont obligatoires</li>
+                <li>Le mot de passe doit contenir 8 caractères minimum avec un mélange de chiffres et de lettres.</li>
+            </ul>
+        </div>
+
+        <form>
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="identifiant-type">Type d'identifiant :</label>
+                    <select id="identifiant-type">
+                        <option>Sélectionnez le type d'identifiant</option>
+                        <option>Étudiant</option>
+                        <option>Enseignant</option>
+                        <option>Personnel administratif</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="identifiant">Votre Identifiant :</label>
+                    <input type="text" id="identifiant" placeholder="Votre Identifiant">
+                </div>
+
+                <div class="form-group">
+                    <label for="nom">Nom :</label>
+                    <input type="text" id="nom" placeholder="Nom de famille">
+                </div>
+
+                <div class="form-group">
+                    <label for="prenoms">Prénoms :</label>
+                    <input type="text" id="prenoms" placeholder="Prénoms">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe :</label>
+                    <input type="password" id="password" placeholder="Créer un mot de passe pour la connexion à">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirmation du mot de passe :</label>
+                    <input type="password" id="confirm-password" placeholder="confirmer votre mot de passe">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail Personnel :</label>
+                    <input type="email" id="email" placeholder="E-mail personnel">
+                </div>
+
+                <div class="captcha-group">
+                    <label>Captcha :</label>
+                    <div class="captcha-container">
+                        <input type="text" placeholder="Saisissez les caractères ci-dessous">
+                        <div class="captcha-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Ctext x='10' y='40' font-family='Arial' font-size='30' fill='%23000' transform='rotate(-5 100 30)' style='letter-spacing: 5px;'%3EXGEM%3C/text%3E%3Cline x1='0' y1='20' x2='200' y2='25' stroke='%23000' stroke-width='2'/%3E%3Cline x1='0' y1='40' x2='200' y2='35' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E" alt="Captcha">
+                        </div>
+                        <button type="button" class="btn-regenerate">Régénérer</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-validate">Valider</button>
+                <button type="button" class="btn btn-cancel">Annuler</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
